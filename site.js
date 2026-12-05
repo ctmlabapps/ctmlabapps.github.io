@@ -1,6 +1,6 @@
 // ctmLAB — langue (FR / EN) et courriel de contact. Rien n'est envoyé nulle part : seulement la langue choisie, gardée dans ce navigateur.
 (function () {
-  var MAIL = 'ADRESSE-A-VENIR@gmail.com'; // courriel de contact ctmLAB
+  var MAIL = 'ctmlab.apps@gmail.com'; // courriel de contact ctmLAB
   var h = document.documentElement;
   var lang = localStorage.getItem('ctmlab-lang') || ((navigator.language || 'fr').slice(0, 2) === 'fr' ? 'fr' : 'en');
   function poser(l) {
