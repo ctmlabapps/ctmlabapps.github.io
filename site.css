@@ -47,8 +47,15 @@ h3 { font-size: 21px; font-weight: 700; }
 .c { text-align: center; } .c .lead { margin-left: auto; margin-right: auto; }
 
 /* héros */
-.hero { padding-top: 40px; text-align: center; }
-.hero .logo { width: min(760px, 100%); margin: 0 auto -30px; mix-blend-mode: screen; }
+.hero { padding: 28px 0 8px; text-align: center; }
+.hero .logo { display: block; width: min(620px, 100%); margin: 0 auto 18px; mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+          mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.hero h1 { font-size: clamp(28px, 4.4vw, 48px); margin-bottom: 10px; }
+.hero .lead { font-size: 18px; }
+.hero + section { padding-top: 28px !important; }
+.hero + section .apps { margin-top: 0; }
 
 /* tube néon : halo + trait de couleur + cœur presque blanc */
 .neon { position: relative; border-radius: var(--r); background: var(--panel); }
@@ -130,4 +137,20 @@ footer .sp { margin-left: auto; }
   .ahero .ic { margin-left: auto; margin-right: auto; }
   .feat:nth-child(even) .txt { order: 0; }
   section { padding: 52px 0; }
+}
+@media (max-width: 600px) {
+  .hero { padding-top: 14px; }
+  .hero .logo { margin-bottom: 10px; }
+  .hero h1 { font-size: 25px; }
+  .hero h1 br { display: none; }
+  .hero .lead { font-size: 16px; }
+  .hero { padding-bottom: 0; }
+  .hero + section { padding-top: 16px !important; }
+  .apps { gap: 10px; }
+  .app { display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; row-gap: 3px; padding: 14px 16px; align-items: start; }
+  .app .ic { grid-row: 1 / span 3; width: 52px; height: 52px; border-radius: 12px; }
+  .app h3 { margin: 0; font-size: 18px; }
+  .app p { font-size: 14px; line-height: 1.4; }
+  .app .tag { margin-top: 4px; padding-top: 0; font-size: 12px; }
+  .app .tag .pill { padding: 2px 8px; font-size: 11px; }
 }
